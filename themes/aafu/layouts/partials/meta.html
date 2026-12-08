@@ -1,5 +1,8 @@
 {{- $isHome := .IsHome -}}
-{{- $pageTitle := cond $isHome .Site.Params.title (printf "%s · %s" .Title .Site.Params.title) -}}
+{{- $isPost := and .IsPage (eq .Section "blog") -}}
+{{- /* Home <title> carries name and role; it is metadata only, the visible heading comes from params.profile. */ -}}
+{{- $homeTitle := printf "%s - %s" .Site.Params.title .Site.Params.profile.tagline -}}
+{{- $pageTitle := cond $isHome $homeTitle (printf "%s · %s" .Title .Site.Params.title) -}}
 {{- $desc := cond (ne (string .Description) "") (string .Description) .Site.Params.description -}}
 <title>{{ $pageTitle }}</title>
 
@@ -8,6 +11,16 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 <meta name="description" content="{{ $desc }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
+{{- /* Tag listings are thin pages: keep them out of the index, still follow their links. */ -}}
+{{- if and (in (slice "taxonomy" "term") .Kind) (eq .Data.Plural "tags") }}
+<meta name="robots" content="noindex, follow" />
+{{- end }}
+{{- with .Site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Params.title }} - Blog" href="{{ .Permalink }}" />
+{{- end }}{{ end }}
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02" }}" />
+{{- end }}
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}" />
 <meta property="og:title" content="{{ cond $isHome .Site.Params.title .Title }}" />
 <meta property="og:description" content="{{ $desc }}" />
@@ -28,3 +41,22 @@
 {{- replaceRE `(href=\")(.*?)(\")` (print `$1` $processed `$3`) . | safeHTML }}
 {{- end }}
 {{- end -}}
+
+{{- /* Structured data: Person on the home page, BlogPosting on posts. */ -}}
+{{- $personId := printf "%s#person" .Site.BaseURL -}}
+{{- if $isHome }}
+  {{- $sameAs := slice -}}
+  {{- range .Site.Params.social.list }}{{ $sameAs = $sameAs | append .url }}{{ end -}}
+  {{- $person := dict "@context" "https://schema.org" "@type" "Person" "@id" $personId "name" .Site.Params.profile.name "url" .Site.BaseURL "jobTitle" .Site.Params.profile.tagline "sameAs" $sameAs -}}
+  {{- with .Site.Params.profile.alternateName }}{{ $person = merge $person (dict "alternateName" .) }}{{ end -}}
+  {{- /* Assumes the first entry of params.experience.list is the current employer. */ -}}
+  {{- with index .Site.Params.experience.list 0 }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" .company "url" .url)) }}{{ end }}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- else if $isPost }}
+  {{- $cover := .Params.cover | default "/images/default-preview.png" -}}
+  {{- $author := dict "@type" "Person" "@id" $personId "name" .Site.Params.author "url" .Site.BaseURL -}}
+  {{- $post := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $desc "datePublished" (.Date.Format "2006-01-02") "url" .Permalink "mainEntityOfPage" .Permalink "image" ($cover | absURL) "author" $author -}}
+  {{- /* dateModified only when the post sets lastmod in its front matter; without it Hugo falls back to the publish date. */ -}}
+  {{- if ne .Lastmod .Date }}{{ $post = merge $post (dict "dateModified" (.Lastmod.Format "2006-01-02")) }}{{ end }}
+<script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+{{- end }}

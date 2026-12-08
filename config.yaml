@@ -8,10 +8,16 @@ sitemap:
   filename: sitemap.xml
 build:
   writeStats: true
+# Thin listings stay out of the sitemap: tag pages (also noindex in meta.html) and the search page.
+cascade:
+  - _target:
+      path: '{/tags,/tags/**,/search}'
+    sitemap:
+      disable: true
 params:
   title: Nenad Lazić
   author: Nenad Lazić
-  description: Software Architect - Portfolio, Blog & Contact
+  description: Nenad Lazić (Nenad Lazic) - Software Architect in Belgrade. Notes from production on video streaming infrastructure, Linux performance and system design.
   keywords: [Nenad, Lazic, Lazić, CV, Portfolio, Software Architect, Solution Architect, Senior Software Engineer, Technical Lead, Blog, Java, C, C++, Streaming, DTV, Android, AI]
   copyright: >-
     powered by [hugo](https://gohugo.io/) & deployed on
@@ -32,6 +38,7 @@ params:
 
   profile:
     name: "Nenad Lazić"
+    alternateName: "Nenad Lazic"
     tagline: Software Architect
     location: "Belgrade, Serbia"
     photo: profile.jpg

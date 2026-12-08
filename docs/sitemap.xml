@@ -12,17 +12,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/amd-epyc/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/categories/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/cpu-idle/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -32,48 +22,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/kernel/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/linux/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/numa/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/performance/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/scheduler/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/same-binary-new-kernel-twelve-percent-slower/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/architecture/</loc>
-    <lastmod>2026-09-24T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/distributed-systems/</loc>
-    <lastmod>2026-09-24T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -82,47 +32,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/high-availability/</loc>
-    <lastmod>2026-09-24T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/kubernetes/</loc>
-    <lastmod>2026-09-24T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/reliability/</loc>
-    <lastmod>2026-09-24T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/anti-piracy/</loc>
-    <lastmod>2026-08-25T20:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/anti-piracy-designing-after-authorization/</loc>
-    <lastmod>2026-08-25T20:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/fingerprinting/</loc>
-    <lastmod>2026-08-25T20:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/security/</loc>
-    <lastmod>2026-08-25T20:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/system-design/</loc>
-    <lastmod>2026-08-25T20:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/watermarking/</loc>
     <lastmod>2026-08-25T20:00:00+02:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -132,38 +42,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/threat-modeling/</loc>
-    <lastmod>2026-08-14T09:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/memory/</loc>
-    <lastmod>2026-07-31T09:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/numa-the-performance-bug-that-never-throws/</loc>
     <lastmod>2026-07-31T09:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/systems-programming/</loc>
-    <lastmod>2026-07-31T09:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/video-encoding/</loc>
-    <lastmod>2026-07-31T09:00:00+02:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/capacity-planning/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/cloud/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -172,58 +52,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/cost-engineering/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/gpu/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/on-prem/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/tco/</loc>
-    <lastmod>2026-05-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/bios/</loc>
-    <lastmod>2026-03-17T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/debugging/</loc>
-    <lastmod>2026-03-17T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/hardware/</loc>
-    <lastmod>2026-03-17T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/pcie/</loc>
-    <lastmod>2026-03-17T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/pcie-bifurcation/</loc>
-    <lastmod>2026-03-17T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/why-your-pcie-card-isnt-detected/</loc>
     <lastmod>2026-03-17T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/docker/</loc>
-    <lastmod>2026-02-13T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -237,48 +67,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/machine-learning/</loc>
-    <lastmod>2026-02-13T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/categories/ocr/</loc>
     <lastmod>2026-02-13T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/ocr/</loc>
-    <lastmod>2026-02-13T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/tesseract/</loc>
-    <lastmod>2026-02-13T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/computer-vision/</loc>
-    <lastmod>2026-02-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/lstm/</loc>
-    <lastmod>2026-02-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/tesseract-fine-tuning-ocr/</loc>
     <lastmod>2026-02-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/jinja/</loc>
-    <lastmod>2025-12-01T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/templating/</loc>
-    <lastmod>2025-12-01T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -307,42 +102,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/image-processing/</loc>
-    <lastmod>2025-10-31T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/opencv/</loc>
-    <lastmod>2025-10-31T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/python/</loc>
-    <lastmod>2025-10-31T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/java/</loc>
-    <lastmod>2025-09-19T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/categories/llm/</loc>
-    <lastmod>2025-09-19T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/llm/</loc>
-    <lastmod>2025-09-19T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/ollama/</loc>
-    <lastmod>2025-09-19T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/spring-boot/</loc>
     <lastmod>2025-09-19T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -352,42 +112,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/codec/</loc>
-    <lastmod>2025-09-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/encoding/</loc>
-    <lastmod>2025-09-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/ffmpeg/</loc>
-    <lastmod>2025-09-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/netflix/</loc>
-    <lastmod>2025-09-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/streaming/</loc>
-    <lastmod>2025-09-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/transcoding/</loc>
-    <lastmod>2025-09-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/vmaf-introduction/</loc>
-    <lastmod>2025-09-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/video-quality/</loc>
     <lastmod>2025-09-05T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -397,47 +122,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/vmaf/</loc>
-    <lastmod>2025-09-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/active-directory/</loc>
-    <lastmod>2025-08-18T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/authentication/</loc>
-    <lastmod>2025-08-18T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/keycloak-custom-claims-from-ad-users/</loc>
-    <lastmod>2025-08-18T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/iam/</loc>
-    <lastmod>2025-08-18T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/jwt/</loc>
-    <lastmod>2025-08-18T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/keycloak/</loc>
-    <lastmod>2025-08-18T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/ldap/</loc>
-    <lastmod>2025-08-18T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/protocol-mappers/</loc>
     <lastmod>2025-08-18T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -447,23 +132,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/user-federation/</loc>
-    <lastmod>2025-08-18T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/backend/</loc>
-    <lastmod>2025-08-14T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/keycloak-migration-scripts/</loc>
     <lastmod>2025-08-14T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/deploy/</loc>
-    <lastmod>2025-08-10T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
@@ -477,23 +147,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
-    <loc>https://nenadlazic.github.io/tags/release-notes/</loc>
-    <lastmod>2025-08-10T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
     <loc>https://nenadlazic.github.io/blog/authentication-vs-authorization/</loc>
     <lastmod>2025-07-11T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/authorization/</loc>
-    <lastmod>2025-07-11T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/search/</loc>
-    <lastmod>2024-10-06T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
