@@ -12,7 +12,17 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url><url>
+    <loc>https://nenadlazic.github.io/tags/amd-epyc/</loc>
+    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
     <loc>https://nenadlazic.github.io/categories/</loc>
+    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url><url>
+    <loc>https://nenadlazic.github.io/tags/cpu-idle/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -28,11 +38,6 @@
     <priority>0.5</priority>
   </url><url>
     <loc>https://nenadlazic.github.io/tags/linux/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url><url>
-    <loc>https://nenadlazic.github.io/tags/multithreading/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

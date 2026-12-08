@@ -9,6 +9,20 @@
     <lastBuildDate>Wed, 04 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://nenadlazic.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Amd-Epyc</title>
+      <link>https://nenadlazic.github.io/tags/amd-epyc/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>https://nenadlazic.github.io/tags/amd-epyc/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cpu-Idle</title>
+      <link>https://nenadlazic.github.io/tags/cpu-idle/</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>https://nenadlazic.github.io/tags/cpu-idle/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Kernel</title>
       <link>https://nenadlazic.github.io/tags/kernel/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
@@ -20,13 +34,6 @@
       <link>https://nenadlazic.github.io/tags/linux/</link>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <guid>https://nenadlazic.github.io/tags/linux/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Multithreading</title>
-      <link>https://nenadlazic.github.io/tags/multithreading/</link>
-      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://nenadlazic.github.io/tags/multithreading/</guid>
       <description></description>
     </item>
     <item>
