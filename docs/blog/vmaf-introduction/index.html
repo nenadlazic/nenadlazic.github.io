@@ -166,7 +166,7 @@
   <p class="mb-1">September 5, 2025</p>
   <p>&mdash;</p>
 </div>
-<div class="content">
+<div class="content" data-pagefind-body>
   <p>When building streaming platforms, testing new codecs, or tuning encoding ladders, one of the hardest questions is: <strong>“How do we objectively measure video quality?”</strong></p>
 <p>Traditional metrics like <strong>PSNR</strong> (Peak Signal-to-Noise Ratio) and <strong>SSIM</strong> (Structural Similarity Index) often fail to reflect what viewers actually see. PSNR, for example, is a simple mathematical calculation that measures pixel differences, which means it can give a high score to a video that looks visually poor, while SSIM, though better at assessing structural similarity, can still be deceived by certain video artifacts.</p>
 <p>To address these limitations, Netflix developed <strong>VMAF</strong> (Video Multi-Method Assessment Fusion), a perceptual quality metric that has become the industry standard. VMAF is a more sophisticated approach because it uses a machine learning model that takes multiple factors into account, including PSNR and SSIM, but also other human perception characteristics. This fusion allows VMAF to provide a single, comprehensive score that is much more aligned with how a human eye perceives quality.</p>

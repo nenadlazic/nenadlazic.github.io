@@ -166,7 +166,7 @@
   <p class="mb-1">November 4, 2026</p>
   <p>&mdash;</p>
 </div>
-<div class="content">
+<div class="content" data-pagefind-body>
   <p>Two identical servers run the same binary on the same live input. One needs about 12% more CPU to do it. Nothing errors, the output is identical, every dashboard is green. The only difference is the operating system: Ubuntu 20.04 with kernel 5.15 on one, Ubuntu 24.04 with kernel 6.8 on the other.</p>
 <p>Twelve percent sounds small until you size a fleet with it: roughly one extra machine in eight, just to stand still. Nobody budgets for an OS upgrade making the same work more expensive.</p>
 <p>The short version: it is the kernel, but not the part everyone suspects. The scheduler looked guilty and was innocent. The real cause is what the kernel does when a CPU has <em>nothing</em> to do: since kernel 6.0, an idle core on these servers waits for work with the MWAIT instruction instead of halting with HLT, and an idle core that is not truly halted makes the busy cores around it slower. One boot parameter, <code>idle=halt</code>, brings it back to baseline.</p>

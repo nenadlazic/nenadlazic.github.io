@@ -166,7 +166,7 @@
   <p class="mb-1">July 31, 2026</p>
   <p>&mdash;</p>
 </div>
-<div class="content">
+<div class="content" data-pagefind-body>
   <p>Two identical servers. Same binary, same config, same input. One delivers roughly 30% less throughput than the other, yet both sit at 100% CPU utilization. No errors, no warnings, nothing in the logs. The difference is where the memory lives.</p>
 <p>This is a post about NUMA, written for engineers who have never had to care about it, and for those who have and got bitten anyway. I will start from the hardware, but the part worth your time is the failure modes near the end. NUMA is one of the very few problems where everything keeps working, nothing reports a fault, and you quietly pay a third of your hardware budget for nothing.</p>
 <h2 id="memory-used-to-be-simple">Memory used to be simple</h2>

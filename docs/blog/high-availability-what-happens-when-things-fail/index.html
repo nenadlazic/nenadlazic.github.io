@@ -166,7 +166,7 @@
   <p class="mb-1">September 24, 2026</p>
   <p>&mdash;</p>
 </div>
-<div class="content">
+<div class="content" data-pagefind-body>
   <p>Every architecture document I have reviewed says &ldquo;HA&rdquo; somewhere. Very few say what happens, step by step, when the thing it protects actually dies.</p>
 <p>Here is a failure that is more common than it should be. A platform runs on two Kubernetes clusters in two data centres, primary and backup. Every service is marked HA. Then the primary site loses its uplink.</p>
 <p>Nothing moves. The public DNS record still points at the dead cluster, because switching it is a manual change nobody has rehearsed. The backup cluster has most services running, but the message broker they depend on lives only on the primary site. And redeploying anything on the backup side needs the secret store and the image registry, both of which run on the primary.</p>

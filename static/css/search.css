@@ -19,6 +19,21 @@
 .dark .pagefind-ui__search-input::placeholder {
   color: #8f8f8f;
 }
+/* Pagefind UI (pagefind-ui.css): follow the site's text colour and Tailwind link colours. */
+#search {
+  --pagefind-ui-scale: 1;
+  --pagefind-ui-font: inherit;
+  --pagefind-ui-text: currentColor;
+  --pagefind-ui-background: transparent;
+  --pagefind-ui-border: var(--color-gray-500);
+  --pagefind-ui-primary: var(--color-blue-500);
+}
+.dark #search {
+  --pagefind-ui-primary: var(--color-yellow-300);
+}
+#search .pagefind-ui__result-link {
+  color: var(--pagefind-ui-primary);
+}
 .chevron {
   transition: 300ms linear rotate;
 }
