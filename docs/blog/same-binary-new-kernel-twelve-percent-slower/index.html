@@ -242,122 +242,47 @@
 <table>
   <thead>
       <tr>
-          <th>Suspect</th>
           <th>Test</th>
           <th>Gap after</th>
       </tr>
   </thead>
   <tbody>
       <tr>
-          <td>CPU security mitigation (SRSO)</td>
-          <td>turned off with <code>spec_rstack_overflow=off</code></td>
+          <td>CPU security mitigation (SRSO) off: <code>spec_rstack_overflow=off</code></td>
           <td>+12.3%</td>
       </tr>
       <tr>
-          <td>CPU microcode</td>
-          <td>booted with the older microcode</td>
+          <td>older CPU microcode</td>
           <td>+12.3%</td>
       </tr>
       <tr>
-          <td>glibc and toolchain</td>
-          <td>binary rebuilt on the new OS</td>
+          <td>binary rebuilt on the new OS (glibc, toolchain)</td>
           <td>still there</td>
       </tr>
       <tr>
-          <td>NUMA placement</td>
           <td>each process pinned to 2 NUMA nodes</td>
           <td>+8.7%</td>
       </tr>
       <tr>
-          <td>hyperthreading (SMT) contention between busy threads</td>
-          <td>both machines pinned to physical cores only</td>
+          <td>both machines pinned to physical cores, SMT siblings idle</td>
           <td>+13.6%</td>
       </tr>
       <tr>
-          <td>that particular kernel</td>
           <td>kernel 6.14 instead of 6.8</td>
           <td>+10.5%</td>
       </tr>
-  </tbody>
-</table>
-<p>The security mitigation was the first suspect, since the old machine&rsquo;s 5.15 build predates it. Turning it off changed nothing; neither did the microcode. Rebuilding the binary on the new OS did not close the gap either (that build was also a newer version of the code, so not a perfect test, but enough to rule out &ldquo;built on the old system&rdquo;).</p>
-<p>One test nearly fooled me. Pinning the processes to physical cores on the new machine alone dropped the gap to +3.4%, which looked like a fix. It was not: that pinning makes this workload cheaper on <em>any</em> machine, and with the same pinning on both, the gap was back at +13.6%. <strong>An optimisation applied to only one side of a comparison is not a result.</strong></p>
-<h2 id="the-kernel-swap">The kernel swap</h2>
-<p>Two explanations were left: the kernel, or this particular machine - BIOS settings, memory layout, firmware. The test that separates them: keep the new OS, change only the kernel.</p>
-<table>
-  <thead>
       <tr>
-          <th>Kernel on the new-OS machine</th>
-          <th>CPU vs the old-OS machine</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>6.8 (release default)</td>
-          <td>+12%</td>
-      </tr>
-      <tr>
-          <td>6.14 (newer hardware-enablement kernel)</td>
-          <td>+10.5%</td>
-      </tr>
-      <tr>
-          <td><strong>5.15 (from the previous long-term release)</strong></td>
-          <td><strong>~0%, every instance within ±2%</strong></td>
+          <td><strong>kernel 5.15 on the new OS, nothing else changed</strong></td>
+          <td><strong>~0%</strong></td>
       </tr>
   </tbody>
 </table>
-<p>Same machine, same userspace, same binary, same microcode. With 5.15 the difference is gone. The machine is fine; the gap follows the kernel. The 5.15 used for the swap is a much later build than the one on the old machine, and it already includes the security mitigation ruled out above, so that suspect is cleared a second time. (The 5.15 result rests on four clean 60-second windows; the measurement trap below explains why there are not more. All four agreed.)</p>
-<h2 id="what-the-scheduler-does-differently">What the scheduler does differently</h2>
-<p>The scheduler keeps per-thread statistics that can be read without any tracing: time spent waiting for a CPU (<code>/proc/&lt;pid&gt;/task/*/schedstat</code>) and the number of moves between cores (<code>/proc/&lt;pid&gt;/task/*/sched</code>). Sampling which core each thread ran on once per second also shows how often it changed NUMA node.</p>
-<table>
-  <thead>
-      <tr>
-          <th>Per process</th>
-          <th>5.15</th>
-          <th>6.8</th>
-          <th>6.14</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>time waiting for a CPU</td>
-          <td>~8 ms/s</td>
-          <td>~32 ms/s</td>
-          <td>~8 ms/s</td>
-      </tr>
-      <tr>
-          <td>moves between cores</td>
-          <td>~390/s</td>
-          <td>~500-550/s</td>
-          <td>~450/s</td>
-      </tr>
-      <tr>
-          <td>on a different NUMA node than 1 s earlier</td>
-          <td>~49% *</td>
-          <td>~68%</td>
-          <td>~52-62%</td>
-      </tr>
-  </tbody>
-</table>
-<p><em>The 6.8 column was measured with a newer build of the same application; 6.14 and 5.15 with the binary used everywhere else in this post.</em></p>
-<p><em>* The 5.15 figure in the last row is from the old-OS machine; the swapped machine on 5.15 was not sampled cleanly for it.</em></p>
-<p><strong>Wait time was a red herring.</strong> On 6.8 threads waited four times longer for a CPU, on a machine only 17% busy, and that looked like the answer. Then 6.14 brought wait time back to the 5.15 level while the CPU gap stayed at 10.5%.</p>
-<p><strong>Moves are the signal that tracks the gap.</strong> Both 6.x kernels move threads more often, and more often across NUMA nodes. On 5.15 the numbers match the old machine exactly.</p>
-<p>The likely mechanism follows from the topology. A thread that changes CCX loses its warm cache; one that changes NUMA node now reads its memory remotely. Same instructions, data further away, lower efficiency. It fits the counters, with one gap: cache misses rose only 5-6%, so either remote and cross-CCX accesses cost more than a miss counter shows, or something else is involved too. This is a hypothesis, not yet a proof.</p>
-<p>The prime suspect for <em>why</em> placement changed is the scheduler itself. In kernel 6.6 Linux replaced CFS, its scheduling algorithm for sixteen years, with a new one called EEVDF, which changes how each CPU picks the next thread to run and how long that thread keeps it. The search for an idle CPU when a thread wakes up had changed as well, back in 6.0. Zen 1, with sixteen small caches and eight NUMA nodes in one box, is about as sensitive to placement as x86 hardware gets.</p>
-<p>It was a good theory: a real change, a plausible mechanism, a signal that tracked the gap. It was also wrong, as the next round of tests showed.</p>
-<h2 id="traps-along-the-way">Traps along the way</h2>
-<p>Swapping kernels on a remote server is where most of the actual risk was. Three traps, each of which would have cost a trip to the remote console:</p>
-<p><strong>The network driver was not in the kernel package.</strong> Ubuntu splits kernel modules into a base package and an <code>-extra</code> package, and this server&rsquo;s network card driver lives in <code>-extra</code>. The metapackage for the newest kernel did not pull <code>-extra</code> in, so installing it as suggested would have produced a machine that boots without network. Check where your network and storage drivers live before rebooting into a new kernel:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dpkg -S <span style="color:#66d9ef">$(</span>modinfo -n &lt;nic_driver&gt;<span style="color:#66d9ef">)</span>    <span style="color:#75715e"># which package ships the running driver</span>
-</span></span></code></pre></div><p><strong>Firmware compression.</strong> Newer Ubuntu compresses firmware with zstd, which the original 5.15 could not read. The build used here had it backported (<code>CONFIG_FW_LOADER_COMPRESS_ZSTD=y</code>), but on an old kernel with a new userspace, check it rather than assume it.</p>
-<p><strong>GRUB boots the newest kernel.</strong> An older kernel never becomes the default on its own. A one-shot boot keeps the test reversible: if it does not come up, a power cycle returns to the known-good kernel.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo sed -i <span style="color:#e6db74">&#39;s/^GRUB_DEFAULT=.*/GRUB_DEFAULT=saved/&#39;</span> /etc/default/grub
-</span></span><span style="display:flex;"><span>sudo update-grub <span style="color:#f92672">&amp;&amp;</span> sudo grub-set-default <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span>sudo grub-reboot <span style="color:#e6db74">&#34;Advanced options for Ubuntu&gt;Ubuntu, with Linux 5.15.0-203-generic&#34;</span>
-</span></span></code></pre></div><p>And one measurement trap: halfway through the 5.15 run, an extra and much heavier job was started on only one of the two machines, and from then on the new machine looked <em>13% faster</em>. Any load that is not the same on both sides turns the ratio into noise.</p>
+<p>One test nearly fooled me: pinning to physical cores on the new machine alone cut the gap to +3.4%. But that pinning makes this workload cheaper on <em>any</em> machine; pinned on both, the gap was back at +13.6%. <strong>An optimisation applied to only one side of a comparison is not a result.</strong></p>
+<p>The last row is the decisive one: same machine, userspace, binary and microcode, only the kernel swapped to 5.15, and every instance lands within ±2% of the old machine across four 60-second windows. The gap follows the kernel, not the hardware.</p>
+<p>Swapping kernels remotely has traps of its own: on Ubuntu the network driver can sit in an <code>-extra</code> modules package that the kernel metapackage does not pull in, and booting the test kernel once with <code>grub-reboot</code> means a power cycle brings back the known-good one.</p>
 <h2 id="testing-the-scheduler-theory-and-losing">Testing the scheduler theory, and losing</h2>
-<p>If the scheduler were the cause, controlling placement by hand or switching off the most suspect EEVDF behaviours should close at least part of the gap. Each test ran on 6.8 under the same load. This series and the fix below ran three instances per machine rather than four; under that load the default gap measured +13 to +16%:</p>
+<p>Within the kernel, the prime suspect was the scheduler. In 6.6 Linux replaced CFS with EEVDF, which changes how each CPU picks the next thread to run and how long it keeps it. The search for an idle CPU when a thread wakes up had changed too, back in 6.0.</p>
+<p>The scheduler&rsquo;s statistics seemed to agree: on both 6.x kernels, threads moved between cores more often than on 5.15, and more often to another NUMA node. A thread that changes CCX starts with a cold cache; one that changes NUMA node reads its memory remotely. If so, pinning threads or switching off the suspect EEVDF behaviours should close part of the gap. These tests ran three instances per machine instead of four; under that load the default gap was +13 to +16%:</p>
 <table>
   <thead>
       <tr>
@@ -380,7 +305,7 @@
       <tr>
           <td>each process&rsquo;s worker pools pinned to one NUMA node</td>
           <td>2435%</td>
-          <td>worse: contention and shared SMT cores, involuntary context switches 66 → 1483/s</td>
+          <td>worse</td>
       </tr>
       <tr>
           <td>worker pools pinned to two NUMA nodes</td>
@@ -399,9 +324,9 @@
       </tr>
   </tbody>
 </table>
-<p>Tighter placement made it worse, not better. Turning off the two EEVDF behaviours most often blamed for throughput regressions, the same two that <a href="https://lkml.iu.edu/hypermail/linux/kernel/2410.2/01975.html">a 2024 patch set proposed disabling by default</a> after a 12-17% database regression, did nothing. The moves between cores are real, but they are not where the 12% goes.</p>
+<p>Tighter placement made it worse. Turning off the two EEVDF behaviours most often blamed for throughput regressions, the ones <a href="https://lkml.iu.edu/hypermail/linux/kernel/2410.2/01975.html">a 2024 patch set proposed disabling by default</a> after a 12-17% database regression, did nothing. The moves are real, but they are not where the 12% goes.</p>
 <h2 id="looking-at-the-whole-machine">Looking at the whole machine</h2>
-<p>The answer had been hidden by a filter set up to keep the measurement clean. Every <code>perf stat</code> so far counted only the application&rsquo;s own code, because the question was &ldquo;why is <em>my</em> code slower&rdquo;. One <code>perf record</code> across all CPUs, kernel included, changed the picture:</p>
+<p>The answer had been hidden by a filter set up to keep the measurement clean: every <code>perf stat</code> so far counted only the application&rsquo;s own code. One <code>perf record</code> across all CPUs, kernel included, changed the picture:</p>
 <table>
   <thead>
       <tr>
@@ -428,31 +353,30 @@
       </tr>
   </tbody>
 </table>
-<p>A third of all cycles on the machine went to a function whose only job is to wait. On a machine that is about 83% idle, this is the idle time itself, showing up as cycles. On 5.15 it never showed up because of what perf counts: on Zen, the cycles event is the CPU&rsquo;s <a href="https://github.com/torvalds/linux/blob/v6.8/tools/perf/pmu-events/arch/x86/amdzen1/memory.json#L180">&ldquo;Cycles not in Halt&rdquo;</a> counter (<a href="https://github.com/torvalds/linux/blob/v6.8/arch/x86/events/amd/core.c#L255">event <code>0x76</code></a>). A halted core adds nothing to it. A core waiting in MWAIT does.</p>
-<p>The earlier hunch, that whatever the kernel is doing makes everyone else slower, was right. I had just blamed the wrong thing the kernel does.</p>
+<p>A third of all cycles went to a function whose only job is to wait. On 5.15 this never showed up because of what perf counts: on Zen, the cycles event is the CPU&rsquo;s <a href="https://github.com/torvalds/linux/blob/v6.8/tools/perf/pmu-events/arch/x86/amdzen1/memory.json#L180">&ldquo;Cycles not in Halt&rdquo;</a> counter (<a href="https://github.com/torvalds/linux/blob/v6.8/arch/x86/events/amd/core.c#L255">event <code>0x76</code></a>). A halted core adds nothing to it; a core waiting in MWAIT does.</p>
+<p>The early hunch was right: something in the kernel was making everyone else slower. I had just blamed the wrong thing.</p>
 <h2 id="hlt-mwait-and-why-an-idle-core-can-slow-down-a-busy-one">HLT, MWAIT, and why an idle core can slow down a busy one</h2>
-<p>When a CPU has nothing to run, the kernel parks it in an idle routine until an interrupt brings new work. Normally a cpuidle driver picks a sleep state (C-state) from what the BIOS offers. On these servers no cpuidle driver is loaded on either kernel (<code>/sys/devices/system/cpu/cpuidle/current_driver</code> says <code>none</code>), which is what happens when C-states are turned off in the BIOS, a common setting on servers tuned for performance. Without a driver, the kernel uses one default idle routine for every CPU:</p>
+<p>An idle CPU waits in the kernel&rsquo;s idle routine until an interrupt brings new work. Normally a cpuidle driver picks a sleep state (C-state) from what the BIOS offers; on these servers none is loaded on either kernel (<code>current_driver</code> says <code>none</code>), so a default routine decides how to wait:</p>
 <ul>
 <li><strong>5.15</strong> executes <strong>HLT</strong>: halt until the next interrupt. The hardware thread stops and gives up its share of the core.</li>
-<li><strong>6.x</strong> executes <strong>MWAIT</strong>: wait until a memory location changes or an interrupt arrives. On this hardware a thread waiting that way keeps showing up in the &ldquo;not in halt&rdquo; counter: almost three times the cycles on a nearly idle CPU (last row of the table above). It does no useful work, but for a good part of its idle time the hardware does not treat it as halted.</li>
+<li><strong>6.x</strong> executes <strong>MWAIT</strong>: wait until a memory location changes or an interrupt arrives. On this hardware such a thread keeps counting as &ldquo;not in halt&rdquo;, almost three times the cycles on a nearly idle CPU (last row above).</li>
 </ul>
-<p>That idle threads slow down busy ones is established by the fix below: change only how idle threads wait, and the busy threads get their efficiency back. The path is less certain. Two candidates fit the counters:</p>
+<p>The fix below proves the effect: change only how idle threads wait, and the busy threads get their efficiency back. How they lose it is less certain; two paths fit the counters:</p>
 <ul>
-<li><strong>SMT sharing.</strong> Each physical core runs two hardware threads. When one halts, the other gets the whole core. If a sibling sitting in MWAIT still holds its share, the worker thread next to it gets less of the core. That would explain the IPC drop from 1.45 to 1.30, the extra <em>cycles</em>, which is most of the gap. It also fits the earlier SMT test: pinning to physical cores leaves each busy thread&rsquo;s sibling idle, and on 6.8 an idle sibling sits in MWAIT, so the gap stayed.</li>
-<li><strong>Boost.</strong> EPYC boost depends on power headroom and the number of active cores. If cores in MWAIT count as active and draw power, the busy cores clock lower. In the three-instance series they ran at about 2.45 GHz effective on 6.8 against 2.5-2.6 GHz on 5.15. A lower clock does not add cycles, it makes each one longer. That is the smaller part: it accounts for the few points by which CPU time grew more than cycles did in that series (+13 to +16% CPU for +11 to +12% cycles per instruction).</li>
+<li><strong>SMT sharing, most of the gap.</strong> Two hardware threads share each core, and when one halts, the other gets all of it. If a sibling in MWAIT keeps its share, the worker next to it gets less: the IPC drop from 1.45 to 1.30. It also fits the SMT test above, where each busy core&rsquo;s idle sibling still sat in MWAIT.</li>
+<li><strong>Boost, the smaller part.</strong> If cores in MWAIT count as active, the busy ones clock lower: about 2.45 GHz effective on 6.8 against 2.5-2.6 GHz on 5.15 in the three-instance tests. A lower clock adds no cycles, it makes each one longer: CPU time rose +13 to +16%, cycles per instruction only +11 to +12%.</li>
 </ul>
-<p>How the gap splits between the two does not change the fix: both disappear once idle threads halt. Separating them cleanly takes one more experiment, taking the SMT siblings of the busy cores offline on 6.8. Either way, the gap left open earlier is accounted for: if the extra cycles come from a shared core rather than from waiting on memory, a miss counter has no reason to move much.</p>
-<p>One consequence holds whichever path dominates: the cost is tied to hardware threads that are idle, so it depends on how full the machine is. The regression was measured at about 17% machine load. A machine with every thread busy never runs the idle routine at all.</p>
+<p>Both go away once idle threads halt, so the split does not change the fix. And if the extra cycles come from a shared core rather than from waiting on memory, the small rise in cache misses is no longer a puzzle. The cost comes from idle hardware threads, so it depends on load: it was measured at about 17% load, and a fully busy machine never runs the idle routine at all.</p>
 <h2 id="why-the-kernel-changed-a-trade-off-not-a-bug">Why the kernel changed: a trade-off, not a bug</h2>
-<p>The change is deliberate, and the source shows it plainly. In 5.15 the default idle routine uses MWAIT only on Intel; every other vendor gets HLT. In 2022 AMD engineers removed that vendor check: if the CPU advertises MWAIT, use it (<a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=aebef63cf7ff222660fd321c47e24452e8437673">commit aebef63cf7ff</a>, merged for Linux 6.0). The motivation was <strong>wake-up latency</strong>. On Zen 3 the commit reports p99 wake-up latency dropping from 2800 to 2300 ns, which it counts as a 21.74% improvement, and about 45% more context switches per second in a micro-benchmark.</p>
-<p>The commit message also names who it is for: &ldquo;HPC customers who want to optimize for lower latency are known to disable Global C-States in the BIOS &hellip; In this scenario, the cpuidle driver will not be loaded.&rdquo; These servers are in exactly that scenario. Ubuntu 20.04 with 5.15 sits just before the change; the 6.8 and 6.14 kernels of 24.04 sit after it.</p>
-<p>So upstream optimised for wake-up latency, measured the gain on Zen 3, and was right for that workload. For a throughput-bound workload on Zen 1 with plenty of idle hardware threads, the same change costs 12%. The scheduler change in 6.6 arrived in the same upgrade and was the louder suspect, which is exactly why it got the blame.</p>
+<p>Until 6.0 the default idle routine used MWAIT only on Intel; every other vendor got HLT. In 2022 AMD engineers removed that vendor check (<a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=aebef63cf7ff222660fd321c47e24452e8437673">commit aebef63cf7ff</a>, merged for Linux 6.0) to cut <strong>wake-up latency</strong>: on Zen 3 the commit reports p99 wake-up latency dropping from 2800 to 2300 ns.</p>
+<p>It even names the setup it is for: &ldquo;HPC customers who want to optimize for lower latency are known to disable Global C-States in the BIOS &hellip; In this scenario, the cpuidle driver will not be loaded.&rdquo; That is exactly these servers.</p>
+<p>For latency on Zen 3, upstream was right. For throughput on Zen 1 with plenty of idle hardware threads, the same change costs 12%.</p>
 <h2 id="the-fix">The fix</h2>
 <p>Add <code>idle=halt</code> to the kernel command line. It makes the default idle routine use HLT again, as 5.15 did.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo sed -i <span style="color:#e6db74">&#39;s/^GRUB_CMDLINE_LINUX_DEFAULT=&#34;/&amp;idle=halt /&#39;</span> /etc/default/grub
 </span></span><span style="display:flex;"><span>sudo update-grub <span style="color:#f92672">&amp;&amp;</span> sudo reboot
 </span></span><span style="display:flex;"><span>grep -o idle<span style="color:#f92672">=</span>halt /proc/cmdline    <span style="color:#75715e"># confirm after reboot</span>
-</span></span></code></pre></div><p>Each fixed row below is a side-by-side run against 5.15: same input, same 30-second window on both machines.</p>
+</span></span></code></pre></div><p>Each run with the fix is side by side with 5.15: same input, same 30-second window on both machines.</p>
 <table>
   <thead>
       <tr>
@@ -478,7 +402,7 @@
           <td>+2%</td>
       </tr>
       <tr>
-          <td>6.8 + <code>idle=halt</code>, a different mix at about twice the load</td>
+          <td>6.8 + <code>idle=halt</code>, a heavier mix at about 2× the load</td>
           <td>+2.4%</td>
           <td>+0.9%</td>
       </tr>
@@ -489,53 +413,46 @@
       </tr>
   </tbody>
 </table>
-<p>Four windows with the fix, on three kernel builds and two different loads. Cycles per instruction (the inverse of IPC) is the number to read: it stays within about 2% of 5.15 every time, down from +11 to +12%. CPU time in a single 30-second window also depends on how much work happened to fall inside that window on each machine, so it scatters on both sides of zero, from -5.6% to +2.9%, and averages out near zero. By the measure that does not depend on the input, the two kernels are indistinguishable with <code>idle=halt</code>.</p>
-<p>Both fixed kernels still run EEVDF, the scheduler that took the blame. Nothing about it changed; only the idle routine did.</p>
-<p><code>mwait_idle</code> disappears from the profile, and kernel cycles per 10 seconds drop from 515 G to 49-64 G under the same load (5.15: 30 G). The 19-34 G still above the 5.15 level is about 1% of the machine&rsquo;s capacity or less; one known difference is the timer tick, 1000 Hz in Ubuntu&rsquo;s 6.x kernels (<code>CONFIG_HZ=1000</code>) against 250 Hz on this 5.15.</p>
+<p>Cycles per instruction (the inverse of IPC) is the number to read, because it does not depend on how much input fell into the window: with the fix it stays within about 2% of 5.15, on three kernel builds and two loads. CPU time does depend on it, so it scatters around zero. Both fixed kernels still run EEVDF, the scheduler that took the blame.</p>
+<p><code>mwait_idle</code> disappears from the profile, and kernel cycles per 10 seconds drop from 515 G to 49-64 G (5.15: 30 G).</p>
 <p>How to tell if you are affected:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /sys/devices/system/cpu/cpuidle/current_driver   <span style="color:#75715e"># &#34;none&#34; means the default idle routine decides</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat /sys/devices/system/cpu/cpuidle/current_driver   <span style="color:#75715e"># &#34;none&#34;: the default idle routine decides</span>
 </span></span><span style="display:flex;"><span>sudo dmesg | grep <span style="color:#e6db74">&#39;using mwait in idle threads&#39;</span>       <span style="color:#75715e"># printed at boot when MWAIT was chosen</span>
-</span></span><span style="display:flex;"><span>sudo perf top -a                                      <span style="color:#75715e"># mwait_idle near the top on a partly idle box</span>
+</span></span><span style="display:flex;"><span>sudo perf top -a                                      <span style="color:#75715e"># mwait_idle near the top when partly idle</span>
 </span></span></code></pre></div><h2 id="choosing-the-strategy">Choosing the strategy</h2>
-<p><code>idle=halt</code> is not the only way out. What matters is whether idle cores truly stop, and there are several ways to get there:</p>
+<p><code>idle=halt</code> is not the only way to make idle cores truly stop:</p>
 <table>
   <thead>
       <tr>
           <th>Option</th>
-          <th>Effect</th>
-          <th>Status</th>
+          <th>Trade-off</th>
       </tr>
   </thead>
   <tbody>
       <tr>
           <td><code>idle=halt</code></td>
-          <td>default idle back to HLT, as on 5.15</td>
-          <td>measured, back to baseline; rolled out</td>
+          <td>measured back to baseline; rolled out</td>
       </tr>
       <tr>
           <td><code>idle=nomwait</code></td>
-          <td>forbids MWAIT: the default idle routine falls back to HLT, and with a cpuidle driver C1 becomes HLT too</td>
-          <td>not run here</td>
+          <td>the same HLT idle here; unlike <code>idle=halt</code>, keeps deep C-states if the BIOS enables them</td>
       </tr>
       <tr>
-          <td>enable C-states in the BIOS</td>
-          <td>a cpuidle driver takes over: deep sleep for long idles, but short ones use C1, which Zen firmware typically declares as MWAIT again</td>
-          <td>not tested; changes wake latency and power behaviour, needs its own measurement</td>
+          <td>C-states on in the BIOS</td>
+          <td>a cpuidle driver takes over, but short idles use C1, which Zen firmware typically declares as MWAIT again</td>
       </tr>
       <tr>
-          <td>stay on 5.15 with the new userspace</td>
-          <td>back to baseline</td>
-          <td>works, but a combination nobody else tests: the 24.04 userspace on the previous release&rsquo;s kernel</td>
+          <td>stay on 5.15</td>
+          <td>the 24.04 userspace on an old kernel, a combination nobody else tests</td>
       </tr>
       <tr>
           <td>accept it</td>
-          <td>none</td>
           <td>~10-12% more machines on this generation</td>
       </tr>
   </tbody>
 </table>
-<p><code>idle=halt</code> won because it was the only option that was measured, it is one line on the kernel command line, and it is undone with one reboot on machines that are not next to anyone. Changing BIOS C-state settings on remote servers is none of those. The cost of <code>idle=halt</code> is the one upstream optimised away: slower wake-up from idle. For a throughput workload with 100+ threads per process, where each unit of work takes milliseconds, it did not show up in any measurement. For a latency-sensitive network service it might, and the trade could go the other way.</p>
-<p>It is rolled out only to the Zen 1 machines. Newer generations were not measured, and since the upstream change <em>improved</em> Zen 3, I would not copy the parameter to them without the same before-and-after test.</p>
+<p><code>idle=halt</code> won because it was measured, it is one boot parameter, and one reboot undoes it on machines nobody can walk up to. Its cost is the one upstream optimised away, slower wake-up from idle, which did not show up in this throughput workload; a latency-sensitive service might trade the other way.</p>
+<p>It is rolled out only to the Zen 1 machines. The upstream change <em>improved</em> Zen 3, so newer generations get the parameter only after the same before-and-after test.</p>
 <h2 id="lessons-learned">Lessons learned</h2>
 <ol>
 <li><strong>An OS upgrade is a performance change.</strong> Measure the same workload before and after, on the same hardware, with the same binary. Nothing in the logs will tell you.</li>
